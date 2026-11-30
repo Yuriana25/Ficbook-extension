@@ -247,7 +247,7 @@ a[href*="/thanks-author-page"] {
 }
 
 /* Фон-стол */
-body:has(.js-modal-destination) {
+body:has(.jsVueComponent) {
 	background: #e5dacc url(https://i.postimg.cc/8PpQyMqd/bg-pattern-e19bb1033abaf457954f.jpg);
 }
 

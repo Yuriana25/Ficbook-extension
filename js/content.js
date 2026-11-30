@@ -217,7 +217,7 @@ function preloadAndCacheBookCoverStyle() {
 function generateBookCoverCss(images) {
 	return `
 		/* Фон-стол */
-		body:has(.js-modal-destination) {
+		body:has(.jsVueComponent) {
 		background: #e5dacc url(${images.background});
 		}
 		@media (max-width: 1309px) {
