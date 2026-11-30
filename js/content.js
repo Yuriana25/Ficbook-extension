@@ -804,7 +804,7 @@ function generateChangeColorFontCss() {
 		.btn-top-bar, .ds-btn-primary, .ds-btn-critic, .ds-btn-success):not(:where(footer a)),
 		.list-of-fanfic-parts,
 		.user-menu-panel .menu-items .menu-item,
-		.header-nav .header-nav-item {
+		.header-nav .header-nav-item:not([aria-label="Скидки"]) {
 			color: var(--primary-8);
 		}
 
