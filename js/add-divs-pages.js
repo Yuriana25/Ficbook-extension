@@ -58,14 +58,14 @@
 					<div class="social-top">
 
 						<a href="https://t.me/ficbook_official" target="_blank" rel="nofollow"><svg class="svg-icon ic_telegram ">
-								<use href="/assets/icons/icons-sprite12.svg#ic_telegram"></use>
+								<use href="/assets/icons/icons-sprite13.svg#ic_telegram"></use>
 							</svg></a>
 						<a href="http://vk.com/ficbooknet" target="_blank" rel="nofollow"><svg class="svg-icon ic_vk ">
-								<use href="/assets/icons/icons-sprite12.svg#ic_vk"></use>
+								<use href="/assets/icons/icons-sprite13.svg#ic_vk"></use>
 							</svg></a>
 						<a href="https://www.youtube.com/channel/UCbtVE1EkJhiaeO1jD2P7lQg" target="_blank" rel="nofollow"><svg
 								class="svg-icon ic_youtube ">
-								<use href="/assets/icons/icons-sprite12.svg#ic_youtube"></use>
+								<use href="/assets/icons/icons-sprite13.svg#ic_youtube"></use>
 							</svg></a>
 					</div>
 			</nav>
