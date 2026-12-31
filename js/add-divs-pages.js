@@ -4,19 +4,11 @@
 		let bookInner = document.querySelector('.book-inner');
 		// Если контейнер существует и div’ы ещё не добавлены
 		if (bookInner && !document.querySelector('.pages')) { // Проверяем, чтобы не дублировать
-			// Скрываем контейнер, чтобы изменения не вызывали мерцание
-			bookInner.style.visibility = 'hidden';
 
 			let newDivs =
 				'<div class="pages left-1"></div><div class="pages left-2"></div><div class="pages right-1"></div><div class="pages right-2"></div>';
 
 			bookInner.insertAdjacentHTML('afterbegin', newDivs);
-
-			// Немного задержка или принудительный reflow может помочь (необязательно)
-			// bookInner.offsetHeight; // принудительный reflow
-
-			// Возвращаем видимость
-			bookInner.style.visibility = 'visible';
 
 			console.log('Div’ы добавлены в book-inner!');
 		}
@@ -109,22 +101,16 @@
 	addTwoSectionHeaderDivs();
 
 	// Устанавливаем MutationObserver на document.documentElement (всего документа)
+	let queued = false;
 	let observer = new MutationObserver(() => {
-		addBookInnerDivs();
-		addBookContainerDivs();
-		addTwoSectionHeaderDivs();
+		if (queued) return;
+		queued = true;
+		requestAnimationFrame(() => {
+			queued = false;
+			addBookInnerDivs();
+			addBookContainerDivs();
+			addTwoSectionHeaderDivs();
+		});
 	});
 	observer.observe(document.documentElement, { childList: true, subtree: true });
-
-	let attempts = 0;
-	let interval = setInterval(() => {
-		attempts++;
-		addBookInnerDivs();
-		addBookContainerDivs();
-		addTwoSectionHeaderDivs();
-		// Если элемент найден или число попыток превысило лимит, останавливаем поллинг
-		if (document.querySelector('.book-inner') || attempts > 50) {
-			clearInterval(interval);
-		}
-	}, 1);
 })();
